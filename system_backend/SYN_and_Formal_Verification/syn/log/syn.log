@@ -1,0 +1,921 @@
+                                        
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+                                        
+                 Version K-2015.06 for linux64 - May 28, 2015 
+                                        
+                    Copyright (c) 1988 - 2015 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /home/IC/.synopsys_dv_prefs.tcl
+########################### Define Top Module ############################
+set top_module SYS_TOP
+SYS_TOP
+##################### Define Working Library Directory ######################
+define_design_lib work -path ./work
+1
+############################# Formality Setup File ##########################
+set_svf $top_module.svf
+1
+################## Design Compiler Library Files #setup ######################
+puts "###########################################"
+###########################################
+puts "#      #setting Design Libraries          #"
+#      #setting Design Libraries          #
+puts "###########################################"
+###########################################
+#Add the path of the libraries to the search_path variable
+lappend search_path /home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys
+. /opt/Synopsys/Synplify2015/libraries/syn /opt/Synopsys/Synplify2015/minpower/syn /opt/Synopsys/Synplify2015/dw/syn_ver /opt/Synopsys/Synplify2015/dw/sim_ver /home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys
+lappend search_path /home/IC/Projects/System/RTL
+. /opt/Synopsys/Synplify2015/libraries/syn /opt/Synopsys/Synplify2015/minpower/syn /opt/Synopsys/Synplify2015/dw/syn_ver /opt/Synopsys/Synplify2015/dw/sim_ver /home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys /home/IC/Projects/System/RTL
+set SSLIB "scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db"
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db
+set TTLIB "scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db"
+scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db
+set FFLIB "scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db"
+scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+## Standard Cell libraries 
+set target_library [list $SSLIB $TTLIB $FFLIB]
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+## Standard Cell & Hard Macros libraries 
+set link_library [list * $SSLIB $TTLIB $FFLIB]  
+* scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+######################## Reading RTL Files #################################
+puts "###########################################"
+###########################################
+puts "#             Reading RTL Files           #"
+#             Reading RTL Files           #
+puts "###########################################"
+###########################################
+set file_format verilog
+verilog
+set fh [open system.lst r+]
+file11
+set rtl [read $fh]
+/home/IC/Projects/System/RTL/ALU/ALU.v
+
+/home/IC/Projects/System/RTL/ASYNC_FIFO/ASYNC_FIFO.v
+/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_DATA_SYNC.v
+/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_RD.v
+/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_WR.v
+/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_MEM_CNTRL.v
+/home/IC/Projects/System/RTL/ASYNC_FIFO/binary_gray_conv.v
+
+/home/IC/Projects/System/RTL/CLK_DIV/clk_div.v
+
+/home/IC/Projects/System/RTL/CLK_GATING/CLK_GATE.v
+
+/home/IC/Projects/System/RTL/DATA_SYNC/DATA_SYNC.v
+
+/home/IC/Projects/System/RTL/PULSE_GEN/PULSE_GEN.v
+
+/home/IC/Projects/System/RTL/RegFile/RegisterFile.v
+
+/home/IC/Projects/System/RTL/RST_SYNC/RST_SYNC.v
+
+/home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v
+
+/home/IC/Projects/System/RTL/UART/UART_Rx/UART_Rx.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/data_sampling.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/deserializer.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/edge_bit_counter.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/parity_check.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/start_check.v
+/home/IC/Projects/System/RTL/UART/UART_Rx/stop_check.v
+
+/home/IC/Projects/System/RTL/UART/UART_Tx/UART_Tx.v
+/home/IC/Projects/System/RTL/UART/UART_Tx/mux.v
+/home/IC/Projects/System/RTL/UART/UART_Tx/parity_calc.v
+/home/IC/Projects/System/RTL/UART/UART_Tx/serializer.v
+/home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v
+
+/home/IC/Projects/System/RTL/UART/UART_TOP.v
+
+/home/IC/Projects/System/RTL/Prescale_mux.v
+/home/IC/Projects/System/RTL/SYS_TOP.v
+
+
+set designs ""
+regsub -all "\n" $rtl " " designs
+43
+analyze -format $file_format $designs
+Running PRESTO HDLC
+Compiling source file /home/IC/Projects/System/RTL/ALU/ALU.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/ASYNC_FIFO.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_DATA_SYNC.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_RD.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_WR.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_MEM_CNTRL.v
+Compiling source file /home/IC/Projects/System/RTL/ASYNC_FIFO/binary_gray_conv.v
+Compiling source file /home/IC/Projects/System/RTL/CLK_DIV/clk_div.v
+Compiling source file /home/IC/Projects/System/RTL/CLK_GATING/CLK_GATE.v
+Compiling source file /home/IC/Projects/System/RTL/DATA_SYNC/DATA_SYNC.v
+Compiling source file /home/IC/Projects/System/RTL/PULSE_GEN/PULSE_GEN.v
+Compiling source file /home/IC/Projects/System/RTL/RegFile/RegisterFile.v
+Compiling source file /home/IC/Projects/System/RTL/RST_SYNC/RST_SYNC.v
+Compiling source file /home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/UART_Rx.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/data_sampling.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/deserializer.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/edge_bit_counter.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/parity_check.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/start_check.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Rx/stop_check.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Tx/UART_Tx.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Tx/mux.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Tx/parity_calc.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Tx/serializer.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v
+Compiling source file /home/IC/Projects/System/RTL/UART/UART_TOP.v
+Compiling source file /home/IC/Projects/System/RTL/Prescale_mux.v
+Compiling source file /home/IC/Projects/System/RTL/SYS_TOP.v
+Presto compilation completed successfully.
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db'
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db'
+1
+elaborate -lib work $top_module
+Loading db file '/opt/Synopsys/Synplify2015/libraries/syn/gtech.db'
+Loading db file '/opt/Synopsys/Synplify2015/libraries/syn/standard.sldb'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_tt_1p2v_25c'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'SYS_TOP'.
+Information: Building the design 'RST_SYNC' instantiated from design 'SYS_TOP' with
+	the parameters "NUM_STAGES=2". (HDL-193)
+
+Inferred memory devices in process
+	in routine RST_SYNC_NUM_STAGES2 line 11 in file
+		'/home/IC/Projects/System/RTL/RST_SYNC/RST_SYNC.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     stages_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'SYS_CTRL' instantiated from design 'SYS_TOP' with
+	the parameters "ALU_OUT_WIDTH=16,ALU_FUNC_WIDTH=4,ADDR_WIDTH=4,DATA_WIDTH=8". (HDL-193)
+
+Statistics for case statements in always block at line 82 in file
+	'/home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            83            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 184 in file
+	'/home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           196            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine SYS_CTRL_ALU_OUT_WIDTH16_ALU_FUNC_WIDTH4_ADDR_WIDTH4_DATA_WIDTH8 line 71 in file
+		'/home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine SYS_CTRL_ALU_OUT_WIDTH16_ALU_FUNC_WIDTH4_ADDR_WIDTH4_DATA_WIDTH8 line 293 in file
+		'/home/IC/Projects/System/RTL/SYS_CTRL/SYS_CTRL.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    func_alu_reg     | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     r_addr_reg      | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     w_addr_reg      | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'RegisterFile' instantiated from design 'SYS_TOP' with
+	the parameters "ADDR_WIDTH=4,DATA_WIDTH=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine RegisterFile_ADDR_WIDTH4_DATA_WIDTH8 line 22 in file
+		'/home/IC/Projects/System/RTL/RegFile/RegisterFile.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  register_file_reg  | Flip-flop |  125  |  Y  | N  | Y  | N  | N  | N  | N  |
+|  register_file_reg  | Flip-flop |   3   |  Y  | N  | N  | Y  | N  | N  | N  |
+|     RdData_reg      | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  RdData_Valid_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+==================================================================================
+|            block name/line              | Inputs | Outputs | # sel inputs | MB |
+==================================================================================
+| RegisterFile_ADDR_WIDTH4_DATA_WIDTH8/43 |   16   |    8    |      4       | N  |
+==================================================================================
+Presto compilation completed successfully.
+Information: Building the design 'ALU' instantiated from design 'SYS_TOP' with
+	the parameters "FUNC_WIDTH=4,DATA_WIDTH=8". (HDL-193)
+Warning:  /home/IC/Projects/System/RTL/ALU/ALU.v:38: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/IC/Projects/System/RTL/ALU/ALU.v:39: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/IC/Projects/System/RTL/ALU/ALU.v:40: signed to unsigned assignment occurs. (VER-318)
+
+Statistics for case statements in always block at line 19 in file
+	'/home/IC/Projects/System/RTL/ALU/ALU.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            27            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine ALU_FUNC_WIDTH4_DATA_WIDTH8 line 19 in file
+		'/home/IC/Projects/System/RTL/ALU/ALU.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     ALU_OUT_reg     | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    OUT_VALID_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'CLK_GATE'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'ASYNC_FIFO' instantiated from design 'SYS_TOP' with
+	the parameters "DATA_WIDTH=8,FIFO_DEPTH=4,NUM_STAGES=2". (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'PULSE_GEN'. (HDL-193)
+
+Inferred memory devices in process
+	in routine PULSE_GEN line 11 in file
+		'/home/IC/Projects/System/RTL/PULSE_GEN/PULSE_GEN.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  out_flop_sig_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'DATA_SYNC' instantiated from design 'SYS_TOP' with
+	the parameters "NUM_STAGES=2,BUS_WIDTH=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine DATA_SYNC_NUM_STAGES2_BUS_WIDTH8 line 18 in file
+		'/home/IC/Projects/System/RTL/DATA_SYNC/DATA_SYNC.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     enable_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      sync_reg       | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine DATA_SYNC_NUM_STAGES2_BUS_WIDTH8 line 30 in file
+		'/home/IC/Projects/System/RTL/DATA_SYNC/DATA_SYNC.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  enable_pulse_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    sync_bus_reg     | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'UART_TOP' instantiated from design 'SYS_TOP' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'clk_div' instantiated from design 'SYS_TOP' with
+	the parameters "DIV_RATIO=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine clk_div_DIV_RATIO8 line 27 in file
+		'/home/IC/Projects/System/RTL/CLK_DIV/clk_div.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    div_ratio_reg    | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine clk_div_DIV_RATIO8 line 35 in file
+		'/home/IC/Projects/System/RTL/CLK_DIV/clk_div.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      flag_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     counter_reg     | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     clk_div_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'Prescale_mux' instantiated from design 'SYS_TOP' with
+	the parameters "DIV_RATIO=8". (HDL-193)
+
+Statistics for case statements in always block at line 7 in file
+	'/home/IC/Projects/System/RTL/Prescale_mux.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            8             |    auto/auto     |
+===============================================
+Presto compilation completed successfully.
+Information: Building the design 'FIFO_MEM_CNTRL' instantiated from design 'ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2' with
+	the parameters "FIFO_DEPTH=4,DATA_WIDTH=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine FIFO_MEM_CNTRL_FIFO_DEPTH4_DATA_WIDTH8 line 27 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_MEM_CNTRL.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       MEM_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+====================================================================================
+|             block name/line               | Inputs | Outputs | # sel inputs | MB |
+====================================================================================
+| FIFO_MEM_CNTRL_FIFO_DEPTH4_DATA_WIDTH8/23 |   4    |    8    |      2       | N  |
+====================================================================================
+Presto compilation completed successfully.
+Information: Building the design 'FIFO_RD' instantiated from design 'ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2' with
+	the parameters "ADDR_WIDTH=2". (HDL-193)
+
+Inferred memory devices in process
+	in routine FIFO_RD_ADDR_WIDTH2 line 20 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_RD.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      r_ptr_reg      | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine FIFO_RD_ADDR_WIDTH2 line 44 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_RD.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    gray_rptr_reg    | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'FIFO_WR' instantiated from design 'ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2' with
+	the parameters "ADDR_WIDTH=2". (HDL-193)
+
+Inferred memory devices in process
+	in routine FIFO_WR_ADDR_WIDTH2 line 20 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_WR.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      w_ptr_reg      | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine FIFO_WR_ADDR_WIDTH2 line 43 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_WR.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    gray_wptr_reg    | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'FIFO_DATA_SYNC' instantiated from design 'ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2' with
+	the parameters "NUM_STAGES=2,BUS_WIDTH=3". (HDL-193)
+
+Inferred memory devices in process
+	in routine FIFO_DATA_SYNC_NUM_STAGES2_BUS_WIDTH3 line 13 in file
+		'/home/IC/Projects/System/RTL/ASYNC_FIFO/FIFO_DATA_SYNC.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      sync_reg       | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'UART_Tx' instantiated from design 'UART_TOP_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'UART_Rx' instantiated from design 'UART_TOP_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'binary_gray_conv' instantiated from design 'FIFO_RD_ADDR_WIDTH2' with
+	the parameters "WIDTH=3". (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'serializer' instantiated from design 'UART_Tx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+Warning:  /home/IC/Projects/System/RTL/UART/UART_Tx/serializer.v:39: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine serializer_DATA_WIDTH8 line 19 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/serializer.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     counter_reg     | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine serializer_DATA_WIDTH8 line 31 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/serializer.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      Data_reg       | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+====================================================================
+|     block name/line       | Inputs | Outputs | # sel inputs | MB |
+====================================================================
+| serializer_DATA_WIDTH8/38 |   8    |    1    |      3       | N  |
+====================================================================
+Presto compilation completed successfully.
+Information: Building the design 'Tx_FSM'. (HDL-193)
+
+Statistics for case statements in always block at line 43 in file
+	'/home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            44            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 80 in file
+	'/home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            81            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Tx_FSM line 33 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Tx_FSM line 117 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/Tx_FSM.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      busy_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'parity_calc' instantiated from design 'UART_Tx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+
+Statistics for case statements in always block at line 23 in file
+	'/home/IC/Projects/System/RTL/UART/UART_Tx/parity_calc.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            32            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine parity_calc_DATA_WIDTH8 line 23 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/parity_calc.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     par_bit_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'mux' instantiated from design 'UART_Tx_DATA_WIDTH8' with
+	the parameters "SEL_WIDTH=2". (HDL-193)
+
+Inferred memory devices in process
+	in routine mux_SEL_WIDTH2 line 15 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Tx/mux.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       out_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+============================================================
+| block name/line   | Inputs | Outputs | # sel inputs | MB |
+============================================================
+| mux_SEL_WIDTH2/12 |   4    |    1    |      2       | N  |
+============================================================
+Presto compilation completed successfully.
+Information: Building the design 'Rx_FSM' instantiated from design 'UART_Rx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+
+Statistics for case statements in always block at line 54 in file
+	'/home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            55            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 102 in file
+	'/home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           103            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Rx_FSM_DATA_WIDTH8 line 44 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Rx_FSM_DATA_WIDTH8 line 183 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/Rx_FSM.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   data_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'edge_bit_counter' instantiated from design 'UART_Rx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+Warning:  /home/IC/Projects/System/RTL/UART/UART_Rx/edge_bit_counter.v:15: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine edge_bit_counter_DATA_WIDTH8 line 17 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/edge_bit_counter.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     bit_cnt_reg     | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     bit_cnt_reg     | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|    edge_cnt_reg     | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'data_sampling'. (HDL-193)
+
+Inferred memory devices in process
+	in routine data_sampling line 18 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/data_sampling.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    register_reg     | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'deserializer' instantiated from design 'UART_Rx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine deserializer_DATA_WIDTH8 line 12 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/deserializer.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     P_DATA_reg      | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'stop_check'. (HDL-193)
+Warning:  /home/IC/Projects/System/RTL/UART/UART_Rx/stop_check.v:10: signed to unsigned assignment occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine stop_check line 13 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/stop_check.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   Stop_Error_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'start_check'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'parity_check' instantiated from design 'UART_Rx_DATA_WIDTH8' with
+	the parameters "DATA_WIDTH=8". (HDL-193)
+
+Inferred memory devices in process
+	in routine parity_check_DATA_WIDTH8 line 37 in file
+		'/home/IC/Projects/System/RTL/UART/UART_Rx/parity_check.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  Parity_Error_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+1
+###################### Defining toplevel ###################################
+current_design $top_module
+Current design is 'SYS_TOP'.
+{SYS_TOP}
+#################### Liniking All The Design Parts #########################
+puts "###############################################"
+###############################################
+puts "######## checking design consistency ##########"
+######## checking design consistency ##########
+puts "###############################################"
+###############################################
+check_design
+ 
+****************************************
+check_design summary:
+Version:     K-2015.06
+Date:        Sun Oct  5 04:41:55 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      9
+    Unconnected ports (LINT-28)                                     1
+    Feedthrough (LINT-29)                                           1
+    Shorted outputs (LINT-31)                                       3
+    Constant outputs (LINT-52)                                      4
+
+Cells                                                              25
+    Cells do not drive (LINT-1)                                    23
+    Connected to power or ground (LINT-32)                          2
+--------------------------------------------------------------------------------
+
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C360' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C361' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C362' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C363' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C388' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C390' does not drive any nets. (LINT-1)
+Warning: In design 'ALU_FUNC_WIDTH4_DATA_WIDTH8', cell 'C392' does not drive any nets. (LINT-1)
+Warning: In design 'clk_div_DIV_RATIO8', cell 'C172' does not drive any nets. (LINT-1)
+Warning: In design 'FIFO_RD_ADDR_WIDTH2', cell 'C47' does not drive any nets. (LINT-1)
+Warning: In design 'FIFO_WR_ADDR_WIDTH2', cell 'C51' does not drive any nets. (LINT-1)
+Warning: In design 'serializer_DATA_WIDTH8', cell 'C116' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_18' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_19' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_20' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_21' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_22' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_23' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_24' does not drive any nets. (LINT-1)
+Warning: In design 'Rx_FSM_DATA_WIDTH8', cell 'B_25' does not drive any nets. (LINT-1)
+Warning: In design 'edge_bit_counter_DATA_WIDTH8', cell 'C94' does not drive any nets. (LINT-1)
+Warning: In design 'edge_bit_counter_DATA_WIDTH8', cell 'C95' does not drive any nets. (LINT-1)
+Warning: In design 'data_sampling', cell 'B_3' does not drive any nets. (LINT-1)
+Warning: In design 'deserializer_DATA_WIDTH8', cell 'B_0' does not drive any nets. (LINT-1)
+Warning: In design 'data_sampling', port 'Prescale[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'binary_gray_conv_WIDTH3', input port 'binary[2]' is connected directly to output port 'gray[2]'. (LINT-29)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[7]' is connected directly to output port 'div_ratio[4]'. (LINT-31)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[7]' is connected directly to output port 'div_ratio[5]'. (LINT-31)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[7]' is connected directly to output port 'div_ratio[6]'. (LINT-31)
+Warning: In design 'UART_Tx_DATA_WIDTH8', a pin on submodule 'MUX' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'in[1]' is connected to logic 1. 
+Warning: In design 'UART_Tx_DATA_WIDTH8', a pin on submodule 'MUX' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'in[0]' is connected to logic 0. 
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[7]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[6]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[5]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'Prescale_mux_DIV_RATIO8', output port 'div_ratio[4]' is connected directly to 'logic 0'. (LINT-52)
+1
+#################### Define Design Constraints #########################
+puts "###############################################"
+###############################################
+puts "############ Design Constraints #### ##########"
+############ Design Constraints #### ##########
+puts "###############################################"
+###############################################
+source ./cons.tcl
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Using operating conditions 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c' found in library 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c'.
+Using operating conditions 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c' found in library 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c'.
+###################### Mapping and optimization ########################
+puts "###############################################"
+###############################################
+puts "########## Mapping & Optimization #############"
+########## Mapping & Optimization #############
+puts "###############################################"
+###############################################
+compile 
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | K-2015.06-DWBB_201506.0 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+
+Information: There are 34 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Warning: Operating condition scmetro_tsmc_cl013g_rvt_ss_1p08v_125c set on design SYS_TOP has different process,
+voltage and temperatures parameters than the parameters at which target library 
+scmetro_tsmc_cl013g_rvt_tt_1p2v_25c is characterized. Delays may be inaccurate as a result. (OPT-998)
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Prescale_mux_DIV_RATIO8'
+  Processing 'clk_div_DIV_RATIO8_0'
+  Processing 'parity_check_DATA_WIDTH8'
+  Processing 'start_check'
+  Processing 'stop_check'
+  Processing 'deserializer_DATA_WIDTH8'
+  Processing 'data_sampling'
+  Processing 'edge_bit_counter_DATA_WIDTH8'
+  Processing 'Rx_FSM_DATA_WIDTH8'
+  Processing 'UART_Rx_DATA_WIDTH8'
+  Processing 'mux_SEL_WIDTH2'
+  Processing 'parity_calc_DATA_WIDTH8'
+  Processing 'Tx_FSM'
+  Processing 'serializer_DATA_WIDTH8'
+  Processing 'UART_Tx_DATA_WIDTH8'
+  Processing 'UART_TOP_DATA_WIDTH8'
+  Processing 'DATA_SYNC_NUM_STAGES2_BUS_WIDTH8'
+  Processing 'PULSE_GEN'
+  Processing 'FIFO_DATA_SYNC_NUM_STAGES2_BUS_WIDTH3_0'
+  Processing 'binary_gray_conv_WIDTH3_0'
+  Processing 'FIFO_WR_ADDR_WIDTH2'
+  Processing 'FIFO_RD_ADDR_WIDTH2'
+  Processing 'FIFO_MEM_CNTRL_FIFO_DEPTH4_DATA_WIDTH8'
+  Processing 'ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2'
+  Processing 'CLK_GATE'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8'
+  Processing 'RegisterFile_ADDR_WIDTH4_DATA_WIDTH8'
+  Processing 'SYS_CTRL_ALU_OUT_WIDTH16_ALU_FUNC_WIDTH4_ADDR_WIDTH4_DATA_WIDTH8'
+  Processing 'RST_SYNC_NUM_STAGES2_0'
+  Processing 'SYS_TOP'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'clk_div_DIV_RATIO8_1_DW01_inc_0'
+  Processing 'clk_div_DIV_RATIO8_1_DW01_cmp6_0'
+  Processing 'clk_div_DIV_RATIO8_1_DW01_cmp6_1'
+  Processing 'clk_div_DIV_RATIO8_1_DW01_inc_1'
+  Processing 'clk_div_DIV_RATIO8_1_DW01_cmp6_2'
+  Processing 'clk_div_DIV_RATIO8_1_DW01_dec_0'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_inc_0'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_cmp6_0'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_cmp6_1'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_inc_1'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_cmp6_2'
+  Processing 'clk_div_DIV_RATIO8_0_DW01_dec_0'
+  Processing 'deserializer_DATA_WIDTH8_DW01_cmp6_0'
+  Processing 'deserializer_DATA_WIDTH8_DW01_sub_0'
+  Processing 'data_sampling_DW01_cmp6_0'
+  Processing 'data_sampling_DW01_cmp6_1'
+  Processing 'data_sampling_DW01_cmp6_2'
+  Processing 'data_sampling_DW01_dec_0'
+  Processing 'data_sampling_DW01_inc_0'
+  Processing 'data_sampling_DW01_dec_1'
+  Processing 'edge_bit_counter_DATA_WIDTH8_DW01_inc_0'
+  Processing 'edge_bit_counter_DATA_WIDTH8_DW01_cmp6_0'
+  Processing 'edge_bit_counter_DATA_WIDTH8_DW01_dec_0'
+  Processing 'Rx_FSM_DATA_WIDTH8_DW01_cmp6_0'
+  Processing 'Rx_FSM_DATA_WIDTH8_DW01_sub_0'
+  Processing 'Rx_FSM_DATA_WIDTH8_DW01_cmp6_1'
+  Processing 'Rx_FSM_DATA_WIDTH8_DW01_dec_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW_div_uns_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_sub_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_add_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_cmp6_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW02_mult_0'
+  Processing 'ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_add_1'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:07   43355.5      0.34       0.3       3.6                          
+    0:00:08   43355.5      0.34       0.3       3.6                          
+    0:00:08   43355.5      0.34       0.3       3.6                          
+    0:00:08   43350.8      0.34       0.3       3.6                          
+    0:00:08   43350.8      0.34       0.3       3.6                          
+    0:00:08   23632.8      2.17       2.9       0.0                          
+    0:00:09   23594.0      1.67       1.9       0.0                          
+    0:00:09   23429.3      1.32       1.3       0.0                          
+    0:00:09   23429.3      1.41       1.4       0.0                          
+    0:00:09   23423.4      1.36       1.4       0.0                          
+    0:00:09   23418.7      1.37       1.4       0.0                          
+    0:00:09   23418.7      1.38       1.4       0.0                          
+    0:00:09   23412.8      1.39       1.4       0.0                          
+    0:00:09   23418.7      1.23       1.2       0.0                          
+    0:00:09   23426.9      1.28       1.3       0.0                          
+    0:00:09   23426.9      1.28       1.3       0.0                          
+    0:00:09   23408.1      1.28       1.3       0.0                          
+    0:00:09   23408.1      1.28       1.3       0.0                          
+    0:00:09   23408.1      1.28       1.3       0.0                          
+    0:00:09   23408.1      1.28       1.3       0.0                          
+    0:00:09   23408.1      1.28       1.3       0.0                          
+    0:00:10   23738.7      0.23       0.2       0.0 alu/ALU_OUT_reg[0]/D     
+    0:00:10   23752.9      0.20       0.2       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:10   23752.9      0.20       0.2       0.0                          
+    0:00:10   23724.6      0.04       0.0       0.0 alu/ALU_OUT_reg[0]/D     
+    0:00:10   23734.0      0.00       0.0       0.0                          
+    0:00:10   23722.3      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:10   23722.3      0.00       0.0       0.0                          
+    0:00:10   23722.3      0.00       0.0       0.0                          
+    0:00:11   23546.9      0.21       0.2       0.0                          
+    0:00:11   23491.6      0.21       0.2       0.0                          
+    0:00:11   23469.3      0.21       0.2       0.0                          
+    0:00:11   23461.0      0.21       0.2       0.0                          
+    0:00:11   23457.5      0.21       0.2       0.0                          
+    0:00:11   23457.5      0.21       0.2       0.0                          
+    0:00:11   23474.0      0.00       0.0       0.0                          
+    0:00:11   23223.4      0.64       0.6       0.0                          
+    0:00:11   23179.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23172.8      0.64       0.6       0.0                          
+    0:00:11   23321.0      0.09       0.1       0.0 alu/ALU_OUT_reg[0]/D     
+    0:00:11   23412.8      0.00       0.0       0.0                          
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db'
+Loading db file '/home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+#################### closing formality setup file #############################
+set_svf -off
+1
+#############################################################################
+# Write out files
+#############################################################################
+write_file -format verilog -hierarchy -output netlists/$top_module.ddc
+Writing verilog file '/home/IC/Projects/System/Syn/netlists/SYS_TOP.ddc'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 4 nets to module SYS_TOP using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+write_file -format verilog -hierarchy -output netlists/$top_module.v
+Writing verilog file '/home/IC/Projects/System/Syn/netlists/SYS_TOP.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 4 nets to module SYS_TOP using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+write_sdf  sdf/$top_module.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/IC/Projects/System/Syn/sdf/SYS_TOP.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+1
+write_sdc  -nosplit sdc/$top_module.sdc
+1
+####################### reporting ##########################################
+report_area -hierarchy > reports/area.rpt
+report_power -hierarchy > reports/power.rpt
+report_timing -max_paths 100 -delay_type min > reports/hold.rpt
+report_timing -max_paths 100 -delay_type max > reports/setup.rpt
+report_clock -attributes > reports/clocks.rpt
+report_constraint -all_violators -nosplit > reports/constraints.rpt
+################# starting graphical user interface #######################
+#gui_start
+exit
+
+Memory usage for main task 289 Mbytes.
+Memory usage for this session 289 Mbytes.
+CPU usage for this session 10 seconds ( 0.00 hours ).
+
+Thank you...

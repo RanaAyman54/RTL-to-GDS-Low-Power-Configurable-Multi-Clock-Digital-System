@@ -1,0 +1,92 @@
+ 
+****************************************
+Report : area
+Design : SYS_TOP
+Version: K-2015.06
+Date   : Sun Oct  5 04:50:09 2025
+****************************************
+
+Library(s) Used:
+
+    scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (File: /home/IC/tsmc_fb_cl013g_sc/aci/sc-m/synopsys/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db)
+
+Number of ports:                          923
+Number of nets:                          2812
+Number of cells:                         1867
+Number of combinational cells:           1475
+Number of sequential cells:               343
+Number of macros/black boxes:               0
+Number of buf/inv:                        285
+Number of references:                      25
+
+Combinational area:              13689.728021
+Buf/Inv area:                     1088.447525
+Noncombinational area:           10692.673321
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 24382.401342
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------------------
+SYS_TOP                           24382.4013    100.0    116.4933      0.0000  0.0000  SYS_TOP
+alu                                5782.3039     23.7   1127.2786    560.1092  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_test_1
+alu/add_28                          231.8099      1.0    231.8099      0.0000  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_add_0
+alu/div_31                         1437.9274      5.9   1437.9274      0.0000  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_DW_div_uns_0
+alu/mult_30                        2159.2445      8.9   1918.0210      0.0000  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_DW02_mult_0
+alu/mult_30/FS_1                    241.2235      1.0    241.2235      0.0000  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_add_1
+alu/sub_29                          265.9342      1.1    265.9342      0.0000  0.0000  ALU_FUNC_WIDTH4_DATA_WIDTH8_DW01_sub_0
+async_fifo                         2669.9324     11.0      7.0602      0.0000  0.0000  ASYNC_FIFO_DATA_WIDTH8_FIFO_DEPTH4_NUM_STAGES2_test_1
+async_fifo/mem                     1625.0228      6.7    570.6995   1054.3232  0.0000  FIFO_MEM_CNTRL_FIFO_DEPTH4_DATA_WIDTH8_test_1
+async_fifo/read                     321.2391      1.3     95.3127    197.6856  0.0000  FIFO_RD_ADDR_WIDTH2_test_1
+async_fifo/read/wr_conv              28.2408      0.1     28.2408      0.0000  0.0000  binary_gray_conv_WIDTH3_0
+async_fifo/sync_read                197.6856      0.8      0.0000    197.6856  0.0000  FIFO_DATA_SYNC_NUM_STAGES2_BUS_WIDTH3_test_0
+async_fifo/sync_write               197.6856      0.8      0.0000    197.6856  0.0000  FIFO_DATA_SYNC_NUM_STAGES2_BUS_WIDTH3_test_1
+async_fifo/write                    321.2391      1.3     95.3127    197.6856  0.0000  FIFO_WR_ADDR_WIDTH2_test_1
+async_fifo/write/wr_conv             28.2408      0.1     28.2408      0.0000  0.0000  binary_gray_conv_WIDTH3_1
+clk_gating                           27.0641      0.1      5.8835     21.1806  0.0000  CLK_GATE
+clk_mode_ref                         15.2971      0.1     15.2971      0.0000  0.0000  mux2X1_1
+clk_mode_rx                          11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_2
+clk_mode_tx                          11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_3
+clk_mode_uart                        11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_4
+ctrl_sys                           1228.4748      5.0    701.3132    527.1616  0.0000  SYS_CTRL_ALU_OUT_WIDTH16_ALU_FUNC_WIDTH4_ADDR_WIDTH4_DATA_WIDTH8_test_1
+data_sync                           480.0936      2.0     84.7224    395.3712  0.0000  DATA_SYNC_NUM_STAGES2_BUS_WIDTH8_test_1
+prescale_mux                         88.2525      0.4     88.2525      0.0000  0.0000  Prescale_mux_DIV_RATIO8
+pulse_gen                            38.8311      0.2      5.8835     32.9476  0.0000  PULSE_GEN_test_1
+reg_file                           7079.0275     29.0   2568.7362   4510.2913  0.0000  RegisterFile_ADDR_WIDTH4_DATA_WIDTH8_test_1
+rst_mode                             11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_0
+rst_mode_d1                          11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_6
+rst_mode_d2                          11.7670      0.0     11.7670      0.0000  0.0000  mux2X1_5
+rst_sync_d1                          65.8952      0.3      0.0000     65.8952  0.0000  RST_SYNC_NUM_STAGES2_test_0
+rst_sync_d2                          65.8952      0.3      0.0000     65.8952  0.0000  RST_SYNC_NUM_STAGES2_test_1
+rx_clk_div                         1452.0478      6.0    644.8316    593.0568  0.0000  clk_div_DIV_RATIO8_test_1
+rx_clk_div/add_21                   107.0797      0.4    107.0797      0.0000  0.0000  clk_div_DIV_RATIO8_1_DW01_inc_1
+rx_clk_div/add_58                   107.0797      0.4    107.0797      0.0000  0.0000  clk_div_DIV_RATIO8_1_DW01_inc_0
+tx_clk_div                         1452.0478      6.0    644.8316    593.0568  0.0000  clk_div_DIV_RATIO8_test_0
+tx_clk_div/add_21                   107.0797      0.4    107.0797      0.0000  0.0000  clk_div_DIV_RATIO8_0_DW01_inc_1
+tx_clk_div/add_58                   107.0797      0.4    107.0797      0.0000  0.0000  clk_div_DIV_RATIO8_0_DW01_inc_0
+uart                               3750.1430     15.4      7.0602      0.0000  0.0000  UART_TOP_DATA_WIDTH8_test_1
+uart/RX                            2689.9363     11.0      7.0602      0.0000  0.0000  UART_Rx_DATA_WIDTH8_test_1
+uart/RX/dat_samp                    638.9481      2.6    540.1053     98.8428  0.0000  data_sampling_test_1
+uart/RX/deser                       521.2781      2.1    257.6973    263.5808  0.0000  deserializer_DATA_WIDTH8_test_1
+uart/RX/edge_count                  713.0802      2.9    384.7809    328.2993  0.0000  edge_bit_counter_DATA_WIDTH8_test_1
+uart/RX/parity_chk                  137.6739      0.6    104.7263     32.9476  0.0000  parity_check_DATA_WIDTH8_test_1
+uart/RX/rx_fsm                      627.1811      2.6    495.3907    131.7904  0.0000  Rx_FSM_DATA_WIDTH8_test_1
+uart/RX/stp_chk                      38.8311      0.2      5.8835     32.9476  0.0000  stop_check_test_1
+uart/RX/strt_chk                      5.8835      0.0      5.8835      0.0000  0.0000  start_check
+uart/TX                            1053.1465      4.3      7.0602      0.0000  0.0000  UART_Tx_DATA_WIDTH8_test_1
+uart/TX/MUX                          61.1884      0.3     28.2408     32.9476  0.0000  mux_SEL_WIDTH2_test_1
+uart/TX/parity                      134.1438      0.6    101.1962     32.9476  0.0000  parity_calc_DATA_WIDTH8_test_1
+uart/TX/tx_fsm                      210.6293      0.9     78.8389    131.7904  0.0000  Tx_FSM_test_1
+uart/TX/tx_serializer               640.1248      2.6    243.5769    396.5479  0.0000  serializer_DATA_WIDTH8_test_1
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------------------
+Total                                                  13689.7280  10692.6733  0.0000
+
+1
